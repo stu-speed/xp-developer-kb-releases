@@ -23,15 +23,20 @@ Support for XPPython3 and Lua but only fully built out and tested for XPPython3.
 - **`lint_code`** — twelve XPPython3 rules distilled from the upstream guides (entry contract, lifecycle pairing, geometry, flight-loop return semantics, weather datarefs, …), each citing the concept that explains the rule. When serving with the corpus, it also validates usage against the dataset itself: an invented `xp.*` API name or a dataref path that isn't in the master list is an error before the plugin ever loads.
 - **The brief** — every session starts with the exact tool syntax and the plugin entry contract (`PI_<Name>.py`, `PythonInterface`, triple start return, Enable returns 1).
 - **Project mounts** — launch your session from a project that keeps its design notes as an OKF bundle (a `specs/` folder with an `index.md` declaring `okf_version`) and the server mounts it automatically: your project's own concepts join every search, read by name (`<project>/<concept>`). No copying, no config, no second server — and it stays clearly separated from the X-Plane corpus.
+- **The live-sim FlightProbe** — deploy the bundled `PI_FlightProbe.py` into the sim's `PythonPlugins` folder and the same server gains eleven `sim_*` tools that drive the real running X-Plane: auto-typed dataref reads with build truth (`sim_read` — types, writable, owner per ref, arrays read whole), writes with readback (`sim_write`), one-shot commands, the placement trio (`sim_place` = the measuring-trip hop, `sim_locate` = a new ground flight at an airport or coordinate with ramp start, `sim_cruise` = a new flight IN THE AIR, one call, stabilized under the autopilot), `sim_freeze` (the observation platform), `sim_reenable`, `sim_watch` (one bounded deadband stream — a guaranteed ending, no orphan), and `sim_time` / `sim_weather` — which set the clock and the region weather through the official updateFlight API (a reload-grade operation: every update re-initializes the flight environment, ~25 s digest, so the tools treat it exactly like an init — exactly-once firing, digest wait, verify-after reads). No tool hangs: the probe and the sim are both optional, every command is one bounded wait, and a dead link fails fast with the phenomenon named.
+- **Live-verified aircraft concepts** — Cessna 172 SP, Baron 58 (the de-ice boot set), Boeing 737-800 (the full MCP, packs and pressurization), Airbus A330-300 (the FCU, EPR limits, the trim-tank fuel system): each aircraft's own runtime namespace (`laminar/...` — registered by the aircraft's XLua, in no master list) plus the sim paths its systems actually use, verified against the running sim with the aircraft loaded, and searchable at rank 1 for their domain queries.
 
 ## Install:
 
-Easiest way is to prompt your agent: *"Install MCP xp_developer_kb-1.0.2-py3-none-any.whl"*
+Easiest way is to prompt your agent: *"Install the xp-developer-kb 1.1.0 tgz"*
 
 ```sh
-uv tool install https://github.com/stu-speed/xp-developer-kb-releases/releases/download/v1.0.2/xp_developer_kb-1.0.2-py3-none-any.whl
+tar xf xp-developer-kb-1.1.0.tgz
+uv tool install xp_developer_kb-1.1.0-py3-none-any.whl
 opencode mcp add xplane-kb --global -- xp-developer-kb mcp
 ```
+
+The tgz carries everything: the wheel (bundle + shipped RAG index), the FlightProbe plugin, the readme, the developer docs, and `install.txt` for the sim-side setup.
 
 ## Dataset:
 
@@ -51,8 +56,17 @@ opencode mcp add xplane-kb --global -- xp-developer-kb mcp
 - API methods: 658 `xp.*` binding pages (every documented function, constant, and type, full signature) plus 28 module guides.
 - Doc guides: 218 — 135 XPPython3 prose pages (author-granted, verbatim), 69 XLua SDK pages (MIT), 14 Laminar article link cards.
 - Examples: 197 working plugins — 80 XPPython3 demos verbatim (MIT), 117 FlyWithLua scripts by pinned link — each cross-linked to every API and dataref its code uses.
-- Curated: 37 concepts (17 patterns, 7 cross-host bridges, 13 canonical definitions).
-- Total: 1,665 shipped concepts; 266-test gate.
+- Curated: 43 concepts (17 patterns, 7 cross-host bridges, 13 canonical definitions, and the live-verified layer — the aircraft family plus the time/weather guide).
+- Total: 1,654 shipped concepts; 341-test gate.
+
+## What's new in 1.1.0 (2026-11-29):
+
+- **The FlightProbe ships with the wheel** (`PI_FlightProbe.py`, flat-deployed into `Resources/plugins/PythonPlugins`): a UDP-commanded probe on the sim host that adds the eleven `sim_*` tools to the same MCP server — auto-typed everywhere (no int/float argument anywhere; the plugin dispatches each getter/setter from the dataref's own type bitfield), altitude always feet, errors always descriptive.
+- **Time and weather through the official updateFlight API** (`sim_time`, `sim_weather`): presets, real-weather (METAR) switching, custom definitions at the aircraft's position, UTC/local clock forms — with the verified truths recorded (only `zulu_time_sec` moves the clock; a re-fired update is a second reload).
+- **The placement trio** — `sim_locate` (ramp start needs BOTH `airport_id` and the airport's ramp string), `sim_cruise` (the init arrives at speed, the arrival is frozen so there is no spawn-stall fall, the autopilot is engaged while frozen, unfreeze last, `servos_on` verified with re-engage on drop), `sim_place` (move the current flight, terrain Y-probe on the surface).
+- **The live-verified aircraft family** lands: each aircraft's own namespace was extracted from its XLua scripts, then every curated path was resolved live in the running sim with the aircraft loaded — c172 (20/20), Baron 58 (39+8), 737-800 (102), A330-300 (62, zero misses).
+- **`read_concept` filtered queries** — on the big reference pages (the dataref tables, the per-aircraft sets) pass a query and the reply is only the matching lines with their section headers.
+- **The shipped search index is published over the exact bundle it ships with** — the dense pool matches the wheel's corpus, so the curated concepts surface properly in hybrid search.
 
 ## What's new in 1.0.2 (2026-11-18):
 

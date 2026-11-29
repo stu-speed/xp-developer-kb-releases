@@ -31,6 +31,7 @@ Support for XPPython3 and Lua but only fully built out and tested for XPPython3.
 Easiest way is to prompt your agent: *"Install the xp-developer-kb 1.1.0 tgz"*
 
 ```sh
+curl -LO https://github.com/stu-speed/xp-developer-kb-releases/releases/download/v1.1.0/xp-developer-kb-1.1.0.tgz
 tar xf xp-developer-kb-1.1.0.tgz
 uv tool install xp_developer_kb-1.1.0-py3-none-any.whl
 opencode mcp add xplane-kb --global -- xp-developer-kb mcp

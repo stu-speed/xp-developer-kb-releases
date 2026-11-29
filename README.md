@@ -39,6 +39,31 @@ opencode mcp add xplane-kb --global -- xp-developer-kb mcp
 
 The tgz carries everything: the wheel (bundle + shipped RAG index), the FlightProbe plugin, the readme, the developer docs, and `install.txt` for the sim-side setup.
 
+## The live-sim FlightProbe (optional — drives the real running sim):
+
+The eleven `sim_*` tools need the probe plugin deployed on the SIM machine:
+
+1. Copy `PI_FlightProbe.py` from the tgz **FLAT** into the sim's
+   `Resources/plugins/PythonPlugins/` folder. One file — no config, no
+   dependencies beyond XPPython3 itself.
+2. Start X-Plane, or run `XPPython3 -> Reload Scripts` if the sim is up.
+   The log line `[xp-flightprobe] UDP commands on *:49002` confirms the
+   channel is live.
+3. If the sim runs on another machine, point the tools at it before
+   starting the session:
+
+   ```sh
+   XPFLIGHTPROBE_HOST=<sim host>     # default 127.0.0.1
+   XPFLIGHTPROBE_PORT=49002
+   XPFLIGHTPROBE_TOKEN=<matches the plugin's TOKEN, if set>
+   XPFLIGHTPROBE_TIMEOUT_S=5
+   ```
+
+The defaults are trusted-LAN only — for anything else set the TOKEN
+constant near the top of the plugin file BEFORE deploying (the sim
+reads the file only at plugin load). Full details: `docs/flightprobe.md`
+in the tgz.
+
 ## Dataset:
 
 ### SOURCES

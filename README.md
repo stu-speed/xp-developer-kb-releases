@@ -4,8 +4,6 @@
 
 An MCP Server with a hybrid OKF/RAG knowledge base of datarefs, sdk-api, sample code and guides for XPPython3 and Xlua. This will help guide agents to write plugin code with optimal use of the sdk-api's and not hallucinate datarefs.
 
-Debug a running plugin live in X-plane with MCP tools to place an aircraft in flight with configured weather and capture dataref telemetry data.  Automated test flights can run for hours.
-
 Support for XPPython3 and Lua but only fully built out and tested for XPPython3.
 
 > **Neo:** Can you code that thing?  
@@ -34,7 +32,7 @@ Easiest way is to prompt your agent: *"Install the xp-developer-kb 1.1.0 tgz"*
 
 ```sh
 curl -LO https://github.com/stu-speed/xp-developer-kb-releases/releases/download/v1.1.0/xp-developer-kb-1.1.0.tgz
-tar xf xp-developer-kb-1.1.0.tgz
+tar xf xp-developer-kb-1.1.0.tgz && cd xp-developer-kb-1.1.0
 uv tool install xp_developer_kb-1.1.0-py3-none-any.whl
 opencode mcp add xplane-kb --global -- xp-developer-kb mcp
 ```

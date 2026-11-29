@@ -4,6 +4,8 @@
 
 An MCP Server with a hybrid OKF/RAG knowledge base of datarefs, sdk-api, sample code and guides for XPPython3 and Xlua. This will help guide agents to write plugin code with optimal use of the sdk-api's and not hallucinate datarefs.
 
+Debug a running plugin live in X-plane with MCP tools to place an aircraft in flight with configured weather and capture dataref telemetry data.  Automated test flights can run for hours.
+
 Support for XPPython3 and Lua but only fully built out and tested for XPPython3.
 
 > **Neo:** Can you code that thing?  

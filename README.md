@@ -39,9 +39,8 @@ opencode mcp add xplane-kb --global -- xp-developer-kb mcp
 
 The tgz carries everything: the wheel (bundle + shipped RAG index), the FlightProbe plugin, the readme, the developer docs, and `install.txt` for the sim-side setup.
 
-## The live-sim FlightProbe (optional — drives the real running sim):
-
-The eleven `sim_*` tools need the probe plugin deployed on the SIM machine:
+The KB tools work now. **For the live-sim `sim_*` tools**, deploy the
+probe plugin on the SIM machine:
 
 1. Copy `PI_FlightProbe.py` from the tgz **FLAT** into the sim's
    `Resources/plugins/PythonPlugins/` folder. One file — no config, no

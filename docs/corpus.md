@@ -4,8 +4,7 @@ This is the developer doc for the knowledge corpus itself: what the
 bundle contains layer by layer, how the MCP tools serve it, how
 `lint_code` checks generated plugins, how retrieval works, and how the
 corpus is built. The README stays high level; this doc carries the
-detail. The design records are the specs (`specs/` — start at
-`DesignOverview.md`); on any conflict, the spec wins.
+detail.
 
 - What it is: an [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/tree/main/okf)
   bundle (via [okflib](https://github.com/gwenlake/okflib)) — a
@@ -62,7 +61,7 @@ generated concepts record.
 Dataref concepts carry `stale_after` = fetch date + 120 days; the
 corpus card states every family's fetch date. After an X-Plane
 release: `make corpus-rebuild` (fetched families update), review the
-diff, `make release` (`specs/DataSources.md`).
+diff, `make release`.
 
 ## The MCP tools
 
@@ -170,7 +169,7 @@ included. Consumers configure only the query embedding model (named in
 the shipped `ATTRIBUTION.md`). The index build stays a separate step
 because it needs an embedding backend, which the keyless
 `make package` can never require; without a staged index the wheel is
-unchanged (`specs/RagLayer.md`).
+unchanged.
 
 ### How `search_knowledge` looks things up (hybrid retrieval)
 
@@ -276,8 +275,7 @@ winning over both. Any OpenAI-wire embedding server works (LM Studio
 `http://localhost:1234/v1`), with fastembed as the offline fallback
 backend. `make corpus-rag` runs the build stage. The user documents
 live under `var/documents/` and never enter the bundle — if something
-proves corpus-worthy, promote it through a corpus channel
-(`specs/RagLayer.md`).
+proves corpus-worthy, promote it through a corpus channel.
 
 **Paste-ready prompts** (tell an OpenCode session — this is all it
 takes; the server instructions tell the agent what each phrase
@@ -473,8 +471,7 @@ license = "MIT"                        # required: MIT-family or BSL-1.0
 the layer vanishes on the next rebuild. Sources without a license that
 permits verbatim redistribution are refused here by design — Laminar's
 web prose entirely; XPPython3 only has the author's RAG-scoped grant
-(2026-11-12), so it stays out of this published-corpus table too
-(`specs/CurationPolicy.md`, `specs/DataSources.md`).
+(2026-11-12), so it stays out of this published-corpus table.
 
 ### Adding example code (yours or any repo)
 
@@ -537,7 +534,7 @@ Documents are the RAG-track sibling of this pattern:
   **link-back by default** (commit-pinned, no third-party code in the
   wheel); sources whose license is verified to permit redistribution
   (MIT-family, e.g. the XPPython3 demos) carry their code verbatim
-  with the attribution riding along — see `specs/CurationPolicy.md`.
+  with the attribution riding along.
 - **XPPython3 — author permission granted (owner reports,
   2026-11-12):** the author of XPPython3 (`pbuckner/x-plane_plugins`)
   has permitted publishing **everything in that repo to the RAG**. The
@@ -555,10 +552,10 @@ Documents are the RAG-track sibling of this pattern:
   riding along. Excluded: the article prose itself (the `sdk-general/`
   layer carries link-only cards since 2026-11-13) and user documents.
   The local-build design is unchanged until a publishable-index build
-  mode lands (`specs/RagLayer.md`).
+  mode lands.
 - The RAG layer's **local** index and your user documents never ship —
   workspace-only, gitignored, never in the wheel — so no third-party
   content is redistributed through them either. What *does* ship is
   the publishable cleared-subset index built by `make rag` (the
   single-wheel decision, 2026-11-12: it stages into the package and
-  `make package` ships it — `specs/RagLayer.md`).
+  `make package` ships it).

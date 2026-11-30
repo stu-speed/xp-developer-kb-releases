@@ -9,8 +9,6 @@ autopilot, and a deadband telemetry stream. The KB's MCP server exposes
 the surface as nine `sim_*` tools; this document is the full reference
 for both layers and the raw datagram protocol underneath.
 
-- Design decisions and live-proven build truths: `specs/FlightProbe.md`
-  (the spec wins on any conflict with this doc).
 - The MCP brief's live-sim section (`src/xpdeveloperkb/mcp-brief.md`)
   is the agent-facing summary.
 - Tests: `tests/test_flightprobe.py` (the plugin core) and

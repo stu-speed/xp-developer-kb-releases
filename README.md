@@ -39,7 +39,7 @@ uv tool install xp_developer_kb-1.1.0-py3-none-any.whl
 opencode mcp add xplane-kb --global -- xp-developer-kb mcp
 ```
 
-The tgz carries everything: the wheel (bundle + shipped RAG index), the FlightProbe plugin, the readme, the [developer docs](docs/corpus.md), and [`install.txt`](install.txt) for the sim-side setup.
+The tgz carries everything: the wheel (bundle + shipped RAG index), the FlightProbe plugin, the readme, the developer docs, and `install.txt` for the sim-side setup.
 
 The KB tools work now. **For the live-sim `sim_*` tools**, deploy the
 probe plugin on the SIM machine:

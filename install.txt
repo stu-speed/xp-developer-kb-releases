@@ -1,0 +1,62 @@
+xp-developer-kb — install notes
+===============================
+
+This bundle is everything the release ships — it downloads as
+`xp-developer-kb-<version>.tgz` from the project's public releases page
+(github.com/stu-speed/xp-developer-kb-releases/releases), and carries:
+
+  xp_developer_kb-<version>-py3-none-any.whl   the wheel: corpus + MCP server + tools
+  PI_FlightProbe.py                            the live-sim plugin (step 2 deploys it)
+  README.md                                    the project readme (premise + highlights)
+  docs/corpus.md                               the corpus developer doc (layers, lint,
+                                               retrieval, building)
+  docs/flightprobe.md                          the FlightProbe developer doc (full details)
+
+1) Install the KB server (the agent prompt is the official path)
+----------------------------------------------------------------
+Paste this into your agent session — the whole install story (verified
+live: the server hot-loads into the running session, tools and brief
+arrive without a restart). The wheel is inside this bundle — point the
+agent at it after unpacking the tgz:
+
+  install the mcp server from xp_developer_kb-<version>-py3-none-any.whl,
+  globally. Ask me first whether to include the optional [marker] extra
+  (it adds OCR-grade PDF conversion but pulls PyTorch, ~2-3 GB) or use
+  the base install. Then verify with `opencode mcp list`
+
+Manual equivalent — what the agent runs, for non-agent shells:
+
+  uv tool install --force xp_developer_kb-<version>-py3-none-any.whl
+  opencode mcp add xplane-kb --global -- "$HOME/.local/bin/xp-developer-kb" mcp
+
+  * The absolute path is required: OpenCode spawns MCP servers with a
+    PATH that does not include ~/.local/bin.
+  * Already installed? Re-run the uv line after installing a newer wheel.
+  * Any MCP client works the same way — the server command is
+    `xp-developer-kb mcp` (plain MCP over stdio).
+  * Removing the server is a config-file edit (no CLI for it).
+
+2) Deploy the FlightProbe plugin (optional — the live-sim leg)
+--------------------------------------------------------------
+  Copy PI_FlightProbe.py FLAT into the sim's Resources/plugins/PythonPlugins/
+  on the SIM machine. This bundle carries the file, and the wheel carries
+  the same file at xpdeveloperkb/flightprobe/PI_FlightProbe.py. One file —
+  no config, no dependencies beyond XPPython3 itself.
+
+  * Trusted LAN only with the default. For anything else set the TOKEN
+    constant near the top of the file BEFORE deploying — every command
+    datagram must carry it, and the sim reads the file only at plugin load.
+  * Start X-Plane, or run XPPython3 -> Reload Scripts if the sim is up.
+    The log line "[xp-flightprobe] UDP commands on *:49002 (token: ...)"
+    confirms the channel.
+
+3) Point the tools at a remote sim (when the sim is not this machine)
+--------------------------------------------------------------------
+  XPFLIGHTPROBE_HOST=<sim host>       default 127.0.0.1
+  XPFLIGHTPROBE_PORT=49002
+  XPFLIGHTPROBE_TOKEN=<matches the plugin's TOKEN>
+  XPFLIGHTPROBE_TIMEOUT_S=5
+
+Full details — the datagram surface, the placement/autopilot/cruise laws,
+the live-proven build truths: docs/flightprobe.md (in this bundle).
+Install and usage context: README.md (in this bundle).

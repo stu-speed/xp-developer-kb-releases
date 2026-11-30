@@ -39,7 +39,7 @@ uv tool install xp_developer_kb-1.1.0-py3-none-any.whl
 opencode mcp add xplane-kb --global -- xp-developer-kb mcp
 ```
 
-The tgz carries everything: the wheel (bundle + shipped RAG index), the FlightProbe plugin, the readme, the developer docs, and `install.txt` for the sim-side setup.
+The tgz carries everything: the wheel (bundle + shipped RAG index), the FlightProbe plugin, the readme, the [developer docs](docs/corpus.md), and [`install.txt`](install.txt) for the sim-side setup.
 
 The KB tools work now. **For the live-sim `sim_*` tools**, deploy the
 probe plugin on the SIM machine:
@@ -62,8 +62,24 @@ probe plugin on the SIM machine:
 
 The defaults are trusted-LAN only — for anything else set the TOKEN
 constant near the top of the plugin file BEFORE deploying (the sim
-reads the file only at plugin load). Full details: `docs/flightprobe.md`
-in the tgz.
+reads the file only at plugin load). Full details:
+[`docs/flightprobe.md`](docs/flightprobe.md).
+
+## Documentation:
+
+The detail docs ship in the tgz and are published here for reading
+without downloading:
+
+- [`docs/corpus.md`](docs/corpus.md) — the full reference for the
+  knowledge corpus: what the bundle contains layer by layer, how the
+  MCP tools serve it, how `lint_code` checks generated plugins, how
+  retrieval works, and how the corpus is built.
+- [`docs/flightprobe.md`](docs/flightprobe.md) — the full reference for
+  the live-sim instrument: the FlightProbe plugin, the `sim_*` tools,
+  and the raw datagram protocol underneath.
+- [`install.txt`](install.txt) — the sim-side setup notes: what the tgz
+  carries, the FlightProbe deploy steps, and the `XPFLIGHTPROBE_*`
+  environment variables.
 
 ## Dataset:
 
